@@ -19,6 +19,8 @@ def main() -> None:
     # Fail loudly instead of writing an invalid entry.
     assert "\n" not in ENTRY, "entry must be a single line"
     assert ENTRY.strip(), "entry must not be only whitespace"
+    # No surrounding whitespace: the entry is exactly the line as written.
+    assert ENTRY == ENTRY.strip(), "entry must have no leading/trailing whitespace"
     assert 1 <= len(ENTRY) <= 180, f"entry length {len(ENTRY)} out of range"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
